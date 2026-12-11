@@ -3,7 +3,7 @@ import numpy as np
 from abc import ABC, abstractmethod
 from shapely.geometry import Point
 from shapely.geometry.polygon import Polygon
-from shapely.vectorized import contains as shapelycontains
+from shapely import contains_xy as shapelycontains
 from scipy.spatial import Delaunay
 
 class FieldOfView(ABC):
