@@ -297,7 +297,10 @@ def optimized_eval_gmpdf(x, w, m, Schol, log_pdet):
     #     lambda S,x:solve_triangular(S,x.T,lower=True).T,
     #     signature='(n,n),(n)->(n)')(Schol[np.newaxis,:,:], diff)
 
-    y = jax.scipy.linalg.solve_triangular(np.tile(Schol, (x.shape[0], 1, 1, 1)), diff, lower=True)
+    y = jax.scipy.linalg.solve_triangular(
+        np.tile(Schol, (x.shape[0], 1, 1, 1)),
+        diff[..., None],
+        lower=True).squeeze(-1)
     maha_dist = np.sum(y**2, axis=2)
 
     # Compute log-likelihoods
